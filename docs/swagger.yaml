@@ -1,0 +1,1210 @@
+basePath: /
+definitions:
+  model.AgencyDTO:
+    properties:
+      cnpj:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      logoUrl:
+        type: string
+      name:
+        type: string
+    type: object
+  model.HomeImageDTO:
+    properties:
+      id:
+        type: integer
+      url:
+        type: string
+    type: object
+  model.PersonDTO:
+    properties:
+      cpf:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      phone:
+        type: string
+      zipCode:
+        type: string
+    type: object
+  model.PersonRequest:
+    properties:
+      cpf:
+        type: string
+      email:
+        type: string
+      name:
+        type: string
+      personId:
+        type: integer
+      phone:
+        type: string
+      zipCode:
+        type: string
+    type: object
+  model.PropertyAddressDTO:
+    properties:
+      city:
+        type: string
+      id:
+        type: integer
+      number:
+        type: string
+      property:
+        $ref: '#/definitions/model.PropertyDTO'
+      state:
+        type: string
+      street:
+        type: string
+      zipCode:
+        type: string
+    type: object
+  model.PropertyAddressRequest:
+    properties:
+      city:
+        type: string
+      number:
+        type: string
+      propertyId:
+        type: integer
+      state:
+        type: string
+      street:
+        type: string
+      zipCode:
+        type: string
+    type: object
+  model.PropertyDTO:
+    properties:
+      area:
+        type: number
+      construction:
+        type: string
+      id:
+        type: integer
+      propertyType:
+        type: string
+      yearBuilt:
+        type: integer
+    type: object
+  model.ProposalDTO:
+    properties:
+      data:
+        type: string
+      device:
+        $ref: '#/definitions/model.PropertyAddressDTO'
+      id:
+        type: integer
+      isCompleted:
+        type: boolean
+      person:
+        $ref: '#/definitions/model.PersonDTO'
+      utilizationType:
+        type: string
+    type: object
+  model.ProposalRequest:
+    properties:
+      id:
+        type: integer
+      isCompleted:
+        type: boolean
+      personId:
+        type: integer
+      serial:
+        type: string
+      utilizationType:
+        type: string
+    type: object
+  model.TextDataDTO:
+    properties:
+      body:
+        type: string
+      id:
+        type: integer
+      imageUrl:
+        type: string
+      session:
+        type: string
+      subTitle:
+        type: string
+      title:
+        type: string
+    type: object
+  model.TextDataRequest:
+    properties:
+      body:
+        type: string
+      imageUrl:
+        type: string
+      session:
+        type: string
+      subTitle:
+        type: string
+      title:
+        type: string
+    type: object
+  service.LoginInput:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  service.RegisterInput:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  service.UserPasswordChange:
+    properties:
+      id:
+        type: integer
+      newPassword:
+        type: string
+      oldPassword:
+        type: string
+      username:
+        type: string
+    required:
+    - newPassword
+    - oldPassword
+    - username
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a sample server for managing real estate APIs.
+  termsOfService: http://swagger.io/terms/
+  title: Real Estate API
+  version: "1.0"
+paths:
+  /api/v1/changePassword/:
+    post:
+      consumes:
+      - application/json
+      description: Alter a  password.
+      parameters:
+      - description: User registration details
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.UserPasswordChange'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: message
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: change a password
+      tags:
+      - Users
+  /api/v1/proposals/:
+    get:
+      consumes:
+      - application/json
+      description: Obtem todas as propostas geradas no site.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.ProposalDTO'
+            type: array
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Endpoint para obter todas propostas
+      tags:
+      - Proposta
+  /api/v1/public/address/:
+    post:
+      consumes:
+      - application/json
+      description: Cria um novo endereço a partir das informações fornecidas.
+      parameters:
+      - description: Informações do endereço
+        in: body
+        name: address
+        required: true
+        schema:
+          $ref: '#/definitions/model.PropertyAddressRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.PropertyAddressDTO'
+        "400":
+          description: Erro de validação
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Erro ao salvar endereço
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Salva um novo endereço de propriedade.
+      tags:
+      - Endereço
+    put:
+      consumes:
+      - application/json
+      description: Atualiza os dados de um endereço de propriedade com base no ID
+        fornecido.
+      parameters:
+      - description: Dados do endereço atualizados
+        in: body
+        name: address
+        required: true
+        schema:
+          $ref: '#/definitions/model.PropertyAddressRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PropertyAddressDTO'
+        "400":
+          description: Erro de validação
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Erro ao atualizar endereço
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Atualiza um endereço existente.
+      tags:
+      - Endereço
+  /api/v1/public/address/{name}:
+    get:
+      consumes:
+      - application/json
+      description: Busca os detalhes de um endereço específico.
+      parameters:
+      - description: Nome da rua
+        in: path
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PropertyAddressDTO'
+        "400":
+          description: Nome inválido
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Endereço não encontrado
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Retorna um endereço específico pela rua.
+      tags:
+      - Endereço
+  /api/v1/public/addresses/:
+    get:
+      consumes:
+      - application/json
+      description: Obtém a lista de todos os endereços de propriedades.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.PropertyAddressDTO'
+            type: array
+        "500":
+          description: Erro ao buscar endereços
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Retorna todos os endereços cadastrados.
+      tags:
+      - Endereço
+  /api/v1/public/agencies/:
+    get:
+      description: Get all agencies from the database
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.AgencyDTO'
+            type: array
+        "404":
+          description: '[]'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Retrieve all agencies
+      tags:
+      - Agencies
+  /api/v1/public/agency/:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Save a new agency to the database, including an uploaded logo file
+      parameters:
+      - description: Name of the Agency
+        in: formData
+        name: name
+        required: true
+        type: string
+      - description: CNPJ of the Agency
+        in: formData
+        name: cnpj
+        required: true
+        type: string
+      - description: Description of Agency
+        in: formData
+        name: description
+        type: string
+      - description: Logo File
+        in: formData
+        name: logo
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.AgencyDTO'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Add a new agency
+      tags:
+      - Agencies
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update the details of an existing agency by providing its data
+        including an uploaded logo file
+      parameters:
+      - description: ID of the Agency
+        in: formData
+        name: id
+        required: true
+        type: integer
+      - description: Updated Name of the Agency
+        in: formData
+        name: name
+        type: string
+      - description: Updated CNPJ of the Agency
+        in: formData
+        name: cnpj
+        type: string
+      - description: Updated Description of Agency
+        in: formData
+        name: description
+        type: string
+      - description: Updated Logo File
+        in: formData
+        name: logo
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.AgencyDTO'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update a specific agency
+      tags:
+      - Agencies
+  /api/v1/public/agency/{id}:
+    delete:
+      description: Delete a specific agency by providing an ID
+      parameters:
+      - description: Agency ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Agency deleted successfully
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Invalid agency ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: None agency found with this ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Delete an agency by ID
+      tags:
+      - Agencies
+    get:
+      description: Get details of a specific agency by providing an ID
+      parameters:
+      - description: Agency ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.AgencyDTO'
+        "400":
+          description: Invalid agency ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: None agency found with this ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Retrieve an agency by ID
+      tags:
+      - Agencies
+  /api/v1/public/homeimage/:
+    get:
+      description: Get home image
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.HomeImageDTO'
+        "400":
+          description: Invalid
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: 'None image found '
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Retrieve an image
+      tags:
+      - Imagem Principal
+    post:
+      consumes:
+      - multipart/form-data
+      description: Save a new image te the database, including an uploaded file
+      parameters:
+      - description: Image File
+        in: formData
+        name: image
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.HomeImageDTO'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Add a new Image for home page
+      tags:
+      - Imagem Principal
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update a new image te the database, including an uploaded file
+      parameters:
+      - description: Image File
+        in: formData
+        name: image
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.HomeImageDTO'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update a new Image for home page
+      tags:
+      - Imagem Principal
+  /api/v1/public/login/:
+    post:
+      consumes:
+      - application/json
+      description: Verifies the username and password and returns a JWT token if valid.
+      parameters:
+      - description: Login credentials
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.LoginInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: token
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Log in a user
+      tags:
+      - Authentication
+  /api/v1/public/person/:
+    post:
+      consumes:
+      - application/json
+      description: Create a new person and save them to the database.
+      parameters:
+      - description: Fields required to create a new person
+        in: body
+        name: person
+        required: true
+        schema:
+          $ref: '#/definitions/model.PersonRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PersonDTO'
+        "400":
+          description: Invalid request payload.
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Error saving person to the database.
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a new person
+      tags:
+      - Pessoa
+    put:
+      consumes:
+      - application/json
+      description: Update the details of an existing person in the database.
+      parameters:
+      - description: Fields required to update a person
+        in: body
+        name: person
+        required: true
+        schema:
+          $ref: '#/definitions/model.PersonRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PersonDTO'
+        "400":
+          description: Invalid request payload.
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Error updating person in the database.
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update an existing person
+      tags:
+      - Pessoa
+  /api/v1/public/person/{id}:
+    get:
+      description: Get details of a person by ID.
+      parameters:
+      - description: Person ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PersonDTO'
+        "400":
+          description: Invalid person ID.
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Person not found.
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Retrieve a person
+      tags:
+      - Pessoa
+  /api/v1/public/persons/:
+    get:
+      description: Endpoint to retrieve all registered persons from the database.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.PersonDTO'
+            type: array
+        "404":
+          description: No persons found.
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Retrieve all persons
+      tags:
+      - Pessoa
+  /api/v1/public/properties/:
+    get:
+      consumes:
+      - application/json
+      description: Obtém todas as propriedades
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.PropertyDTO'
+            type: array
+      summary: Endpoints para CRUD propriedades
+      tags:
+      - Propriedade
+  /api/v1/public/property/:
+    post:
+      consumes:
+      - application/json
+      description: Cria uma nova propriedade com base nos dados fornecidos
+      parameters:
+      - description: Dados da propriedade
+        in: body
+        name: property
+        required: true
+        schema:
+          $ref: '#/definitions/model.PropertyDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PropertyDTO'
+        "400":
+          description: 'error": "Invalid request payload'
+          schema:
+            type: string
+        "500":
+          description: 'error": "Internal server error'
+          schema:
+            type: string
+      summary: Endpoint para criar uma nova propriedade
+      tags:
+      - Propriedade
+  /api/v1/public/property/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Obtém os detalhes de uma propriedade com base no ID fornecido
+      parameters:
+      - description: ID da propriedade
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PropertyDTO'
+      summary: Endpoint para obter uma propriedade pelo ID
+      tags:
+      - Propriedade
+    put:
+      consumes:
+      - application/json
+      description: Atualiza os dados de uma propriedade com base no ID fornecido e
+        nos dados do corpo da requisição
+      parameters:
+      - description: ID da propriedade
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados atualizados da propriedade
+        in: body
+        name: property
+        required: true
+        schema:
+          $ref: '#/definitions/model.PropertyDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PropertyDTO'
+        "400":
+          description: 'error": "Invalid request payload'
+          schema:
+            type: string
+        "404":
+          description: 'error": "Property not found'
+          schema:
+            type: string
+        "500":
+          description: 'error": "Internal server error'
+          schema:
+            type: string
+      summary: Endpoint para atualizar uma propriedade existente
+      tags:
+      - Propriedade
+  /api/v1/public/proposal/:
+    post:
+      consumes:
+      - application/json
+      description: Saves a new proposition using the provided details.
+      parameters:
+      - description: Proposta a ser criada
+        in: body
+        name: proposition
+        required: true
+        schema:
+          $ref: '#/definitions/model.ProposalRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.ProposalDTO'
+        "400":
+          description: Invalid request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Save a new proposition
+      tags:
+      - Proposta
+    put:
+      consumes:
+      - application/json
+      description: Atualiza as informações de uma proposta existente com base no ID
+        fornecido.
+      parameters:
+      - description: Dados atualizados da proposta
+        in: body
+        name: proposition
+        required: true
+        schema:
+          $ref: '#/definitions/model.ProposalRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.ProposalRequest'
+        "400":
+          description: Invalid input data
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Error updating proposition ou Error getting proposition
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Atualizar dados de uma proposta
+      tags:
+      - Proposta
+  /api/v1/public/proposal/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Busca uma proposta específica com base em seu ID.
+      parameters:
+      - description: ID da proposta
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.ProposalDTO'
+        "400":
+          description: Invalid vehicle ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Error getting proposition
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Obter uma proposta específica
+      tags:
+      - Proposta
+  /api/v1/public/register/:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new user account by accepting a username and password.
+      parameters:
+      - description: User registration details
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.RegisterInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: message
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Register a new user
+      tags:
+      - Users
+  /api/v1/public/textdata/:
+    post:
+      consumes:
+      - application/json
+      description: Permite criar um novo dado de texto no sistema.
+      parameters:
+      - description: Dados de texto a serem criados
+        in: body
+        name: textData
+        required: true
+        schema:
+          $ref: '#/definitions/model.TextDataRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.TextDataDTO'
+        "400":
+          description: Invalid input data
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'Error '
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Salva novos dados de texto
+      tags:
+      - Textos
+  /api/v1/public/textdata/{id}:
+    get:
+      description: Retorna um dado de texto do sistema correspondente ao ID informado.
+      parameters:
+      - description: ID do dado de texto
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.TextDataDTO'
+        "400":
+          description: Invalid request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Obtém um dado de texto por ID
+      tags:
+      - Textos
+    put:
+      consumes:
+      - application/json
+      description: Permite atualizar os campos de um dado de texto existente por ID.
+      parameters:
+      - description: ID do dado de texto a ser atualizado
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados de texto atualizados
+        in: body
+        name: textData
+        required: true
+        schema:
+          $ref: '#/definitions/model.TextDataRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.TextDataDTO'
+        "400":
+          description: Invalid input data
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Atualiza um dado de texto
+      tags:
+      - Textos
+  /api/v1/public/textdatas/:
+    get:
+      description: Retorna uma lista de todos os textos disponíveis no sistema.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.TextDataDTO'
+            type: array
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Obtém todos os dados de texto
+      tags:
+      - Textos
+  /api/v1/user/me/:
+    get:
+      consumes:
+      - application/json
+      description: Fetches the details of the currently authenticated user based on
+        the provided token.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: message and user data
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Retrieve current user's information
+      tags:
+      - Users
+  /api/v1/verifyToken/:
+    get:
+      consumes:
+      - application/json
+      description: Verifies TOKEN is valid.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Token is valid
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Token is not valid
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Verify Token
+      tags:
+      - Authentication
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

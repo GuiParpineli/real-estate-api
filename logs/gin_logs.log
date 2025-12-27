@@ -1,0 +1,281 @@
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+2025/12/27 09:15:56 connection:dial tcp: lookup mysql: no such host
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+2025/12/27 09:18:40 connection:dial tcp: lookup mysql: no such host
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] OPTIONS /*path                    --> insurance-api/internal/handler.SetupRouter.func1 (3 handlers)
+[GIN-debug] GET    /api/v1/public/swagger/*any --> github.com/swaggo/gin-swagger.CustomWrapHandler.func1 (4 handlers)
+[GIN-debug] POST   /api/v1/public/login/     --> insurance-api/internal/service.Login (4 handlers)
+[GIN-debug] POST   /api/v1/public/register/  --> insurance-api/internal/service.Register (4 handlers)
+[GIN-debug] GET    /api/v1/user/me/          --> insurance-api/internal/service.CurrentUser (5 handlers)
+[GIN-debug] POST   /api/v1/changePassword/   --> insurance-api/internal/service.ChangeUserPassword (5 handlers)
+[GIN-debug] GET    /api/v1/verifyToken/      --> insurance-api/internal/service.VerifyToken (5 handlers)
+[GIN-debug] GET    /api/v1/public/devices/   --> insurance-api/internal/service.(*DeviceService).GetAllDevices-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/device/:id --> insurance-api/internal/service.(*DeviceService).GetDevice-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/device/    --> insurance-api/internal/service.(*DeviceService).SaveDevice-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/device/    --> insurance-api/internal/service.(*DeviceService).UpdateDevice-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/serials/   --> insurance-api/internal/service.(*SerialService).GetAllSerials-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/serial/:name --> insurance-api/internal/service.(*SerialService).GetSerialByName-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/serial/    --> insurance-api/internal/service.(*SerialService).SaveSerial-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/serial/    --> insurance-api/internal/service.(*SerialService).UpdateSerial-fm (4 handlers)
+[GIN-debug] GET    /api/v1/proposals/        --> insurance-api/internal/service.(*ProposalService).GetAllProposals-fm (5 handlers)
+[GIN-debug] GET    /api/v1/public/proposal/:id --> insurance-api/internal/service.(*ProposalService).GetProposalById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/proposal/  --> insurance-api/internal/service.(*ProposalService).SaveProposal-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/proposal/  --> insurance-api/internal/service.(*ProposalService).UpdateProposal-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/insurers/  --> insurance-api/internal/service.(*InsurerService).GetAllInsurers-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/insurer/:id --> insurance-api/internal/service.(*InsurerService).GetInsurerById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/insurer/   --> insurance-api/internal/service.(*InsurerService).SaveInsurer-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/insurer/   --> insurance-api/internal/service.(*InsurerService).UpdateInsurer-fm (4 handlers)
+[GIN-debug] DELETE /api/v1/public/insurer/:id --> insurance-api/internal/service.(*InsurerService).DeleteInsurer-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/textdatas/ --> insurance-api/internal/service.(*TextDataService).GetAllTextData-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/textdata/:id --> insurance-api/internal/service.(*TextDataService).GetTextDataById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/textdata/  --> insurance-api/internal/service.(*TextDataService).SaveTextData-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/textdata/  --> insurance-api/internal/service.(*TextDataService).UpdateTextData-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/persons/   --> insurance-api/internal/service.(*PersonService).GetAllPersons-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/person/:id --> insurance-api/internal/service.(*PersonService).GetPerson-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/person/    --> insurance-api/internal/service.(*PersonService).SavePerson-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/person/    --> insurance-api/internal/service.(*PersonService).UpdatePerson-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/homeimage/ --> insurance-api/internal/service.HomeImageService.GetImage-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/homeimage/ --> insurance-api/internal/service.HomeImageService.SaveImage-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/homeimage/ --> insurance-api/internal/service.HomeImageService.UpdateImage-fm (4 handlers)
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN] 2025/12/27 - 09:19:47 | 404 |         959ns |             ::1 | GET      "/swagger-ui/index.html"
+[GIN] 2025/12/27 - 09:19:47 | 404 |         416ns |             ::1 | GET      "/favicon.ico"
+[GIN] 2025/12/27 - 09:19:52 | 404 |         750ns |             ::1 | GET      "/swagger-ui/index.html"
+[GIN] 2025/12/27 - 09:19:52 | 404 |         458ns |             ::1 | GET      "/swagger-ui/index.css"
+[GIN] 2025/12/27 - 09:19:52 | 404 |         166ns |             ::1 | GET      "/swagger-ui/favicon-32x32.png"
+[GIN] 2025/12/27 - 09:19:52 | 404 |         500ns |             ::1 | GET      "/swagger-ui/favicon-16x16.png"
+[GIN] 2025/12/27 - 09:19:52 | 404 |         625ns |             ::1 | GET      "/swagger-ui/swagger-ui-bundle.js"
+[GIN] 2025/12/27 - 09:19:52 | 404 |         208ns |             ::1 | GET      "/swagger-ui/swagger-ui.css"
+[GIN] 2025/12/27 - 09:19:52 | 404 |         167ns |             ::1 | GET      "/swagger-ui/swagger-ui-standalone-preset.js"
+[GIN] 2025/12/27 - 09:20:25 | 404 |         583ns |             ::1 | GET      "/swagge"
+[GIN] 2025/12/27 - 09:20:29 | 404 |         417ns |             ::1 | GET      "/swagger-ui/index.html"
+[GIN] 2025/12/27 - 09:20:33 | 404 |         584ns |             ::1 | GET      "/swagger-"
+[GIN] 2025/12/27 - 09:20:33 | 404 |         583ns |             ::1 | GET      "/swagger-ui/index.html"
+[GIN] 2025/12/27 - 09:20:36 | 404 |         667ns |             ::1 | GET      "/swagger"
+[GIN] 2025/12/27 - 09:20:48 | 404 |       1.083µs |             ::1 | GET      "/public/swagger"
+[GIN] 2025/12/27 - 09:20:53 | 404 |         708ns |             ::1 | GET      "/public/swagger/index.html"
+[GIN] 2025/12/27 - 09:21:10 | 200 |     1.30275ms |             ::1 | GET      "/api/v1/public/swagger/index.html"
+[GIN] 2025/12/27 - 09:21:11 | 200 |     479.042µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui.css"
+[GIN] 2025/12/27 - 09:21:11 | 200 |          72µs |             ::1 | GET      "/api/v1/public/swagger/index.css"
+[GIN] 2025/12/27 - 09:21:11 | 200 |       4.169ms |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-bundle.js"
+[GIN] 2025/12/27 - 09:21:11 | 200 |     415.958µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-standalone-preset.js"
+[GIN] 2025/12/27 - 09:21:11 | 200 |     102.042µs |             ::1 | GET      "/api/v1/public/swagger/swagger-initializer.js"
+[GIN] 2025/12/27 - 09:21:11 | 200 |     610.375µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-bundle.js"
+[GIN] 2025/12/27 - 09:21:11 | 200 |     175.541µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-standalone-preset.js"
+[GIN] 2025/12/27 - 09:21:11 | 200 |      34.417µs |             ::1 | GET      "/api/v1/public/swagger/swagger-initializer.js"
+[GIN] 2025/12/27 - 09:21:11 | 200 |     401.833µs |             ::1 | GET      "/api/v1/public/swagger/doc.json"
+[GIN] 2025/12/27 - 09:21:11 | 200 |      50.042µs |             ::1 | GET      "/api/v1/public/swagger/favicon-32x32.png"
+[GIN] 2025/12/27 - 09:21:11 | 200 |      19.458µs |             ::1 | GET      "/api/v1/public/swagger/favicon-16x16.png"
+[GIN] 2025/12/27 - 09:23:35 | 200 |   13.362583ms |             ::1 | GET      "/api/v1/public/devices/"
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] OPTIONS /*path                    --> insurance-api/internal/handler.SetupRouter.func1 (3 handlers)
+[GIN-debug] GET    /api/v1/public/swagger/*any --> github.com/swaggo/gin-swagger.CustomWrapHandler.func1 (4 handlers)
+[GIN-debug] POST   /api/v1/public/login/     --> insurance-api/internal/service.Login (4 handlers)
+[GIN-debug] POST   /api/v1/public/register/  --> insurance-api/internal/service.Register (4 handlers)
+[GIN-debug] GET    /api/v1/user/me/          --> insurance-api/internal/service.CurrentUser (5 handlers)
+[GIN-debug] POST   /api/v1/changePassword/   --> insurance-api/internal/service.ChangeUserPassword (5 handlers)
+[GIN-debug] GET    /api/v1/verifyToken/      --> insurance-api/internal/service.VerifyToken (5 handlers)
+[GIN-debug] GET    /api/v1/public/properties/ --> insurance-api/internal/service.(*PropertyService).GetAllProperties-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/property/:id --> insurance-api/internal/service.(*PropertyService).GetProperty-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/property/  --> insurance-api/internal/service.(*PropertyService).SaveProperty-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/property/  --> insurance-api/internal/service.(*PropertyService).UpdateProperty-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/addresses/ --> insurance-api/internal/service.(*AddressService).GetAllAddresses-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/address/:name --> insurance-api/internal/service.(*AddressService).GetAddressByStreet-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/address/   --> insurance-api/internal/service.(*AddressService).SaveAddress-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/address/   --> insurance-api/internal/service.(*AddressService).UpdateAddress-fm (4 handlers)
+[GIN-debug] GET    /api/v1/proposals/        --> insurance-api/internal/service.(*ProposalService).GetAllProposals-fm (5 handlers)
+[GIN-debug] GET    /api/v1/public/proposal/:id --> insurance-api/internal/service.(*ProposalService).GetProposalById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/proposal/  --> insurance-api/internal/service.(*ProposalService).SaveProposal-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/proposal/  --> insurance-api/internal/service.(*ProposalService).UpdateProposal-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/insurers/  --> insurance-api/internal/service.(*InsurerService).GetAllInsurers-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/insurer/:id --> insurance-api/internal/service.(*InsurerService).GetInsurerById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/insurer/   --> insurance-api/internal/service.(*InsurerService).SaveInsurer-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/insurer/   --> insurance-api/internal/service.(*InsurerService).UpdateInsurer-fm (4 handlers)
+[GIN-debug] DELETE /api/v1/public/insurer/:id --> insurance-api/internal/service.(*InsurerService).DeleteInsurer-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/textdatas/ --> insurance-api/internal/service.(*TextDataService).GetAllTextData-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/textdata/:id --> insurance-api/internal/service.(*TextDataService).GetTextDataById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/textdata/  --> insurance-api/internal/service.(*TextDataService).SaveTextData-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/textdata/  --> insurance-api/internal/service.(*TextDataService).UpdateTextData-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/persons/   --> insurance-api/internal/service.(*PersonService).GetAllPersons-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/person/:id --> insurance-api/internal/service.(*PersonService).GetPerson-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/person/    --> insurance-api/internal/service.(*PersonService).SavePerson-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/person/    --> insurance-api/internal/service.(*PersonService).UpdatePerson-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/homeimage/ --> insurance-api/internal/service.HomeImageService.GetImage-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/homeimage/ --> insurance-api/internal/service.HomeImageService.SaveImage-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/homeimage/ --> insurance-api/internal/service.HomeImageService.UpdateImage-fm (4 handlers)
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN] 2025/12/27 - 09:31:58 | 200 |     303.708µs |             ::1 | GET      "/api/v1/public/swagger/index.html"
+[GIN] 2025/12/27 - 09:31:59 | 200 |      18.833µs |             ::1 | GET      "/api/v1/public/swagger/index.css"
+[GIN] 2025/12/27 - 09:31:59 | 200 |     231.292µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui.css"
+[GIN] 2025/12/27 - 09:31:59 | 200 |      25.833µs |             ::1 | GET      "/api/v1/public/swagger/swagger-initializer.js"
+[GIN] 2025/12/27 - 09:31:59 | 200 |     260.417µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-standalone-preset.js"
+[GIN] 2025/12/27 - 09:31:59 | 200 |     536.041µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-bundle.js"
+[GIN] 2025/12/27 - 09:31:59 | 200 |      55.167µs |             ::1 | GET      "/api/v1/public/swagger/swagger-initializer.js"
+[GIN] 2025/12/27 - 09:31:59 | 200 |     268.834µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-standalone-preset.js"
+[GIN] 2025/12/27 - 09:31:59 | 200 |     467.416µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-bundle.js"
+[GIN] 2025/12/27 - 09:31:59 | 200 |     378.667µs |             ::1 | GET      "/api/v1/public/swagger/doc.json"
+[GIN] 2025/12/27 - 09:31:59 | 200 |      28.709µs |             ::1 | GET      "/api/v1/public/swagger/favicon-16x16.png"
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+2025/12/27 09:33:05 connection:Error 1049 (42000): Unknown database 'insurance_db'
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+2025/12/27 09:33:15 connection:Error 1049 (42000): Unknown database 'insurance_db'
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+2025/12/27 09:33:37 connection:Error 1049 (42000): Unknown database 'insurance_db'
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] OPTIONS /*path                    --> insurance-api/internal/handler.SetupRouter.func1 (3 handlers)
+[GIN-debug] GET    /api/v1/public/swagger/*any --> github.com/swaggo/gin-swagger.CustomWrapHandler.func1 (4 handlers)
+[GIN-debug] POST   /api/v1/public/login/     --> insurance-api/internal/service.Login (4 handlers)
+[GIN-debug] POST   /api/v1/public/register/  --> insurance-api/internal/service.Register (4 handlers)
+[GIN-debug] GET    /api/v1/user/me/          --> insurance-api/internal/service.CurrentUser (5 handlers)
+[GIN-debug] POST   /api/v1/changePassword/   --> insurance-api/internal/service.ChangeUserPassword (5 handlers)
+[GIN-debug] GET    /api/v1/verifyToken/      --> insurance-api/internal/service.VerifyToken (5 handlers)
+[GIN-debug] GET    /api/v1/public/properties/ --> insurance-api/internal/service.(*PropertyService).GetAllProperties-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/property/:id --> insurance-api/internal/service.(*PropertyService).GetProperty-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/property/  --> insurance-api/internal/service.(*PropertyService).SaveProperty-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/property/  --> insurance-api/internal/service.(*PropertyService).UpdateProperty-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/addresses/ --> insurance-api/internal/service.(*AddressService).GetAllAddresses-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/address/:name --> insurance-api/internal/service.(*AddressService).GetAddressByStreet-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/address/   --> insurance-api/internal/service.(*AddressService).SaveAddress-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/address/   --> insurance-api/internal/service.(*AddressService).UpdateAddress-fm (4 handlers)
+[GIN-debug] GET    /api/v1/proposals/        --> insurance-api/internal/service.(*ProposalService).GetAllProposals-fm (5 handlers)
+[GIN-debug] GET    /api/v1/public/proposal/:id --> insurance-api/internal/service.(*ProposalService).GetProposalById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/proposal/  --> insurance-api/internal/service.(*ProposalService).SaveProposal-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/proposal/  --> insurance-api/internal/service.(*ProposalService).UpdateProposal-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/insurers/  --> insurance-api/internal/service.(*InsurerService).GetAllInsurers-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/insurer/:id --> insurance-api/internal/service.(*InsurerService).GetInsurerById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/insurer/   --> insurance-api/internal/service.(*InsurerService).SaveInsurer-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/insurer/   --> insurance-api/internal/service.(*InsurerService).UpdateInsurer-fm (4 handlers)
+[GIN-debug] DELETE /api/v1/public/insurer/:id --> insurance-api/internal/service.(*InsurerService).DeleteInsurer-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/textdatas/ --> insurance-api/internal/service.(*TextDataService).GetAllTextData-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/textdata/:id --> insurance-api/internal/service.(*TextDataService).GetTextDataById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/textdata/  --> insurance-api/internal/service.(*TextDataService).SaveTextData-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/textdata/  --> insurance-api/internal/service.(*TextDataService).UpdateTextData-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/persons/   --> insurance-api/internal/service.(*PersonService).GetAllPersons-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/person/:id --> insurance-api/internal/service.(*PersonService).GetPerson-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/person/    --> insurance-api/internal/service.(*PersonService).SavePerson-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/person/    --> insurance-api/internal/service.(*PersonService).UpdatePerson-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/homeimage/ --> insurance-api/internal/service.HomeImageService.GetImage-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/homeimage/ --> insurance-api/internal/service.HomeImageService.SaveImage-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/homeimage/ --> insurance-api/internal/service.HomeImageService.UpdateImage-fm (4 handlers)
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN] 2025/12/27 - 09:34:26 | 200 |     304.708µs |             ::1 | GET      "/api/v1/public/swagger/index.html"
+[GIN] 2025/12/27 - 09:34:26 | 200 |        20.5µs |             ::1 | GET      "/api/v1/public/swagger/index.css"
+[GIN] 2025/12/27 - 09:34:26 | 200 |      72.375µs |             ::1 | GET      "/api/v1/public/swagger/swagger-initializer.js"
+[GIN] 2025/12/27 - 09:34:26 | 200 |     217.125µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui.css"
+[GIN] 2025/12/27 - 09:34:26 | 200 |     441.083µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-standalone-preset.js"
+[GIN] 2025/12/27 - 09:34:26 | 200 |      629.25µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-bundle.js"
+[GIN] 2025/12/27 - 09:34:27 | 200 |      28.459µs |             ::1 | GET      "/api/v1/public/swagger/swagger-initializer.js"
+[GIN] 2025/12/27 - 09:34:27 | 200 |         238µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-standalone-preset.js"
+[GIN] 2025/12/27 - 09:34:27 | 200 |     534.417µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-bundle.js"
+[GIN] 2025/12/27 - 09:34:27 | 200 |     273.125µs |             ::1 | GET      "/api/v1/public/swagger/doc.json"
+[GIN] 2025/12/27 - 09:34:41 | 200 |    3.560042ms |             ::1 | GET      "/api/v1/public/properties/"
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+2025/12/27 10:00:41 connection:Error 1045 (28000): Access denied for user 'real_estate_user'@'192.168.65.1' (using password: YES)
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] OPTIONS /*path                    --> real-estate-api/internal/handler.SetupRouter.func1 (3 handlers)
+[GIN-debug] GET    /api/v1/public/swagger/*any --> github.com/swaggo/gin-swagger.CustomWrapHandler.func1 (4 handlers)
+[GIN-debug] POST   /api/v1/public/login/     --> real-estate-api/internal/service.Login (4 handlers)
+[GIN-debug] POST   /api/v1/public/register/  --> real-estate-api/internal/service.Register (4 handlers)
+[GIN-debug] GET    /api/v1/user/me/          --> real-estate-api/internal/service.CurrentUser (5 handlers)
+[GIN-debug] POST   /api/v1/changePassword/   --> real-estate-api/internal/service.ChangeUserPassword (5 handlers)
+[GIN-debug] GET    /api/v1/verifyToken/      --> real-estate-api/internal/service.VerifyToken (5 handlers)
+[GIN-debug] GET    /api/v1/public/properties/ --> real-estate-api/internal/service.(*PropertyService).GetAllProperties-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/property/:id --> real-estate-api/internal/service.(*PropertyService).GetProperty-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/property/  --> real-estate-api/internal/service.(*PropertyService).SaveProperty-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/property/  --> real-estate-api/internal/service.(*PropertyService).UpdateProperty-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/addresses/ --> real-estate-api/internal/service.(*AddressService).GetAllAddresses-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/address/:name --> real-estate-api/internal/service.(*AddressService).GetAddressByStreet-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/address/   --> real-estate-api/internal/service.(*AddressService).SaveAddress-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/address/   --> real-estate-api/internal/service.(*AddressService).UpdateAddress-fm (4 handlers)
+[GIN-debug] GET    /api/v1/proposals/        --> real-estate-api/internal/service.(*ProposalService).GetAllProposals-fm (5 handlers)
+[GIN-debug] GET    /api/v1/public/proposal/:id --> real-estate-api/internal/service.(*ProposalService).GetProposalById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/proposal/  --> real-estate-api/internal/service.(*ProposalService).SaveProposal-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/proposal/  --> real-estate-api/internal/service.(*ProposalService).UpdateProposal-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/agencies/  --> real-estate-api/internal/service.(*AgencyService).GetAllAgencies-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/agency/:id --> real-estate-api/internal/service.(*AgencyService).GetAgencyById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/agency/    --> real-estate-api/internal/service.(*AgencyService).SaveAgency-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/agency/    --> real-estate-api/internal/service.(*AgencyService).UpdateAgency-fm (4 handlers)
+[GIN-debug] DELETE /api/v1/public/agency/:id --> real-estate-api/internal/service.(*AgencyService).DeleteAgency-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/textdatas/ --> real-estate-api/internal/service.(*TextDataService).GetAllTextData-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/textdata/:id --> real-estate-api/internal/service.(*TextDataService).GetTextDataById-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/textdata/  --> real-estate-api/internal/service.(*TextDataService).SaveTextData-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/textdata/  --> real-estate-api/internal/service.(*TextDataService).UpdateTextData-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/persons/   --> real-estate-api/internal/service.(*PersonService).GetAllPersons-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/person/:id --> real-estate-api/internal/service.(*PersonService).GetPerson-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/person/    --> real-estate-api/internal/service.(*PersonService).SavePerson-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/person/    --> real-estate-api/internal/service.(*PersonService).UpdatePerson-fm (4 handlers)
+[GIN-debug] GET    /api/v1/public/homeimage/ --> real-estate-api/internal/service.HomeImageService.GetImage-fm (4 handlers)
+[GIN-debug] POST   /api/v1/public/homeimage/ --> real-estate-api/internal/service.HomeImageService.SaveImage-fm (4 handlers)
+[GIN-debug] PUT    /api/v1/public/homeimage/ --> real-estate-api/internal/service.HomeImageService.UpdateImage-fm (4 handlers)
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN] 2025/12/27 - 10:02:05 | 200 |     662.958µs |             ::1 | GET      "/api/v1/public/swagger/index.html"
+[GIN] 2025/12/27 - 10:02:05 | 200 |      47.375µs |             ::1 | GET      "/api/v1/public/swagger/index.css"
+[GIN] 2025/12/27 - 10:02:05 | 200 |      72.458µs |             ::1 | GET      "/api/v1/public/swagger/swagger-initializer.js"
+[GIN] 2025/12/27 - 10:02:05 | 200 |     414.667µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui.css"
+[GIN] 2025/12/27 - 10:02:05 | 200 |     329.541µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-standalone-preset.js"
+[GIN] 2025/12/27 - 10:02:05 | 200 |    1.612209ms |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-bundle.js"
+[GIN] 2025/12/27 - 10:02:05 | 200 |       54.25µs |             ::1 | GET      "/api/v1/public/swagger/swagger-initializer.js"
+[GIN] 2025/12/27 - 10:02:05 | 200 |     315.167µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-standalone-preset.js"
+[GIN] 2025/12/27 - 10:02:05 | 200 |     637.833µs |             ::1 | GET      "/api/v1/public/swagger/swagger-ui-bundle.js"
+[GIN] 2025/12/27 - 10:02:05 | 200 |    1.044667ms |             ::1 | GET      "/api/v1/public/swagger/doc.json"
+[GIN] 2025/12/27 - 10:02:05 | 200 |     101.334µs |             ::1 | GET      "/api/v1/public/swagger/favicon-16x16.png"
+[GIN] 2025/12/27 - 10:02:10 | 200 |    4.510167ms |             ::1 | GET      "/api/v1/public/properties/"

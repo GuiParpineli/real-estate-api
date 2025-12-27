@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/property_insertion_script.sql" value="16b80c38-9f51-47b4-8dc6-933589a01e51" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/16b80c38-9f51-47b4-8dc6-933589a01e51/console.sql" value="16b80c38-9f51-47b4-8dc6-933589a01e51" />
+  </component>
+</project>
