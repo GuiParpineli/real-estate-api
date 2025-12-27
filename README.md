@@ -4,13 +4,13 @@ A RESTful API for managing real estate-related data, built with Go and the Gin f
 
 ## Description
 
-Real Estate API is a comprehensive solution for managing real estate-related data, including vehicles, license plates, real estate proposals, agencys, and customer information. The API provides endpoints for creating, reading, updating, and deleting various real estate-related entities.
+Real Estate API is a comprehensive solution for managing real estate-related data, including properties, addresses, real estate proposals, agencies, and customer information. The API provides endpoints for creating, reading, updating, and deleting various real estate-related entities.
 
 ## Features
 
 - User authentication with JWT
-- Vehicle management
-- License plate management
+- Property management
+- Address management
 - Real Estate proposal management
 - Agency management
 - Person/customer management
@@ -20,7 +20,7 @@ Real Estate API is a comprehensive solution for managing real estate-related dat
 
 ## Technologies
 
-- Go 1.24
+- Go 1.25.5
 - Gin Web Framework
 - GORM (ORM for Go)
 - MySQL 8.0
@@ -39,8 +39,8 @@ Real Estate API is a comprehensive solution for managing real estate-related dat
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/guiparpineli/real estate-api.git
-   cd real estate-api
+   git clone https://github.com/guiparpineli/real-estate-api.git
+   cd real-estate-api
    ```
 
 2. Create a `.env` file in the project root with the following variables:
@@ -49,11 +49,11 @@ Real Estate API is a comprehensive solution for managing real estate-related dat
    DB_HOST=mysql
    DB_USER=your_mysql_user
    DB_PASSWORD=your_mysql_password
-   DB_NAME=real estate_db
+   DB_NAME=real-estate_db
    DB_PORT=3306
    
    MYSQL_ROOT_PASSWORD=your_mysql_root_password
-   MYSQL_DATABASE=real estate_db
+   MYSQL_DATABASE=real-estate_db
    MYSQL_USER=your_mysql_user
    MYSQL_PASSWORD=your_mysql_password
    ```
@@ -69,8 +69,8 @@ Real Estate API is a comprehensive solution for managing real estate-related dat
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/guiparpineli/real estate-api.git
-   cd real estate-api
+   git clone https://github.com/guiparpineli/real-estate-api.git
+   cd real-estate-api
    ```
 
 2. Install dependencies:
@@ -107,17 +107,17 @@ http://localhost:8080/api/v1/public/swagger/index.html
 - `POST /api/v1/changePassword/` - Change user password (protected)
 - `GET /api/v1/verifyToken/` - Verify JWT token (protected)
 
-### Vehicles
-- `GET /api/v1/public/vehicles/` - Get all vehicles
-- `GET /api/v1/public/vehicle/:id` - Get vehicle by ID
-- `POST /api/v1/public/vehicle/` - Create a new vehicle
-- `PUT /api/v1/public/vehicle/` - Update a vehicle
+### Properties
+- `GET /api/v1/public/properties/` - Get all properties
+- `GET /api/v1/public/property/:id` - Get property by ID
+- `POST /api/v1/public/property/` - Create a new property
+- `PUT /api/v1/public/property/` - Update a property
 
-### License Plates
-- `GET /api/v1/public/plates/` - Get all plates
-- `GET /api/v1/public/plate/:name` - Get plate by name
-- `POST /api/v1/public/plate/` - Create a new plate
-- `PUT /api/v1/public/plate/` - Update a plate
+### Addresses
+- `GET /api/v1/public/addresses/` - Get all addresses
+- `GET /api/v1/public/address/:name` - Get address by name
+- `POST /api/v1/public/address/` - Create a new address
+- `PUT /api/v1/public/address/` - Update an address
 
 ### Proposals
 - `GET /api/v1/proposals/` - Get all proposals (protected)
@@ -126,7 +126,7 @@ http://localhost:8080/api/v1/public/swagger/index.html
 - `PUT /api/v1/public/proposal/` - Update a proposal
 
 ### Agencies
-- `GET /api/v1/public/agencys/` - Get all agencys
+- `GET /api/v1/public/agencies/` - Get all agencies
 - `GET /api/v1/public/agency/:id` - Get agency by ID
 - `POST /api/v1/public/agency/` - Create a new agency
 - `PUT /api/v1/public/agency/` - Update an agency
@@ -152,7 +152,7 @@ http://localhost:8080/api/v1/public/swagger/index.html
 ## Project Structure
 
 ```
-real estate-api/
+real-estate-api/
 ├── cmd/
 │   └── app/
 │       └── main.go           # Application entry point
@@ -171,7 +171,8 @@ real estate-api/
 ├── Dockerfile                # Docker configuration
 ├── docker-compose.yml        # Docker Compose configuration
 ├── go.mod                    # Go module definition
-└── go.sum                    # Go module checksums
+├── go.sum                    # Go module checksums
+└── property_insertion_script.sql # Initial database script
 ```
 
 ## Database Setup
